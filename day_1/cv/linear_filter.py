@@ -9,7 +9,7 @@ import numpy as np
 def main(argv):
     window_name = 'filter2D Demo'
 
-    imageName = argv[0] if len(argv) > 0 else 'lena.jpg'
+    _imageName = argv[0] if len(argv) > 0 else 'lena.jpg'
 
     # Loads an image
     src = cv2.imread(cv2.samples.findFile('day_1/cv/images/johnston_gate.jpeg'))
