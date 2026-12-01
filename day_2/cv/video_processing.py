@@ -151,3 +151,6 @@ def main():
  
 if __name__ == "__main__":
     main()
+
+# Peak Signal-to-Noise Ratio (PSNR): Measures image reconstruction quality in decibels (dB); higher values indicate less distortion.
+# Mean Structural Similarity Index (MSSIM): Measures perceived structural similarity between two images on a scale from -1 to 1 (where 1 indicates identical images).

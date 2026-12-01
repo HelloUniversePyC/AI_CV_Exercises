@@ -8,7 +8,7 @@ import numpy as np
 rng.seed(12345)
 IMAGE_FOLDER = "images"
 
-# Canny <- edge detection algorithm 1) Denoise 2) Calculate gradients 3) thin blurry edges to maximum 4) classify edges
+#1. Canny <- edge detection algorithm 1) Denoise 2) Calculate gradients 3) thin blurry edges to maximum 4) classify edges
 def thresh_callback(val):
     threshold = val
 

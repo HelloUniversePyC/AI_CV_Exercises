@@ -3,6 +3,8 @@ import argparse
 import numpy as np
 import cv2 as cv
 
+#github is blocked going to be basically impossible to download the model
+
 def str2bool(v):
     if v.lower() in ['on', 'yes', 'true', 'y', 't']:
         return True
@@ -27,7 +29,7 @@ args = parser.parse_args()
 def visualize(input, faces, fps, thickness=2):
     if faces[1] is not None:
         for idx, face in enumerate(faces[1]):
-            print('Face {}, top-left coordinates: ({:.0f}, {:.0f}), box width: {:.0f}, box height {:.0f}, score: {:.2f}'.format(idx, face[0], face[1], face[2], face[3], face[-1]))
+            print(f'Face {idx}, top-left coordinates: ({face[0]:.0f}, {face[1]:.0f}), box width: {face[2]:.0f}, box height {face[3]:.0f}, score: {face[-1]:.2f}')
 
             coords = face[:-1].astype(np.int32)
             cv.rectangle(input, (coords[0], coords[1]), (coords[0]+coords[2], coords[1]+coords[3]), (0, 255, 0), thickness)
@@ -36,10 +38,10 @@ def visualize(input, faces, fps, thickness=2):
             cv.circle(input, (coords[8], coords[9]), 2, (0, 255, 0), thickness)
             cv.circle(input, (coords[10], coords[11]), 2, (255, 0, 255), thickness)
             cv.circle(input, (coords[12], coords[13]), 2, (0, 255, 255), thickness)
-    cv.putText(input, 'FPS: {:.2f}'.format(fps), (1, 16), cv.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+    cv.putText(input, f'FPS: {fps:.2f}', (1, 16), cv.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
 
 if __name__ == '__main__':
-
+    #CV face detector-> lightweight Convolutional Neural Network (CNN)
     detector = cv.FaceDetectorYN.create(
         args.face_detection_model,
         "",
@@ -65,7 +67,7 @@ if __name__ == '__main__':
         faces1 = detector.detect(img1)
 
         tm.stop()
-        assert faces1[1] is not None, 'Cannot find a face in {}'.format(args.image1)
+        assert faces1[1] is not None, f'Cannot find a face in {args.image1}'
 
         # Draw results on the input image
         visualize(img1, faces1, tm.getFPS())
@@ -86,7 +88,7 @@ if __name__ == '__main__':
             detector.setInputSize((img2.shape[1], img2.shape[0]))
             faces2 = detector.detect(img2)
             tm.stop()
-            assert faces2[1] is not None, 'Cannot find a face in {}'.format(args.image2)
+            assert faces2[1] is not None, f'Cannot find a face in {args.image2}'
             visualize(img2, faces2, tm.getFPS())
             cv.imshow("image2", img2)
 
@@ -109,12 +111,12 @@ if __name__ == '__main__':
             msg = 'different identities'
             if cosine_score >= cosine_similarity_threshold:
                 msg = 'the same identity'
-            print('They have {}. Cosine Similarity: {}, threshold: {} (higher value means higher similarity, max 1.0).'.format(msg, cosine_score, cosine_similarity_threshold))
+            print(f'They have {msg}. Cosine Similarity: {cosine_score}, threshold: {cosine_similarity_threshold} (higher value means higher similarity, max 1.0).')
 
             msg = 'different identities'
             if l2_score <= l2_similarity_threshold:
                 msg = 'the same identity'
-            print('They have {}. NormL2 Distance: {}, threshold: {} (lower value means higher similarity, min 0.0).'.format(msg, l2_score, l2_similarity_threshold))
+            print(f'They have {msg}. NormL2 Distance: {l2_score}, threshold: {l2_similarity_threshold} (lower value means higher similarity, min 0.0).')
         cv.waitKey(0)
     else: # Omit input to call default camera
         if args.video is not None:
@@ -144,4 +146,5 @@ if __name__ == '__main__':
 
             # Visualize results
             cv.imshow('Live', frame)
+
     cv.destroyAllWindows()

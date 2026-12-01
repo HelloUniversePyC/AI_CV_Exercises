@@ -2,6 +2,7 @@
 @file filter2D.py
 @brief Sample code that shows how to implement your own linear filters by using filter2D function
 """
+
 import sys
 import cv2 
 import numpy as np
